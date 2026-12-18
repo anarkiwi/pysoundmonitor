@@ -13,7 +13,7 @@ from pylibresidfp import SID
 
 from pysidtracker import Cadence, MemPlayer, RegWrite, SidImage, TriggerSource
 from pysidtracker.testing import whole_song
-from pysidtracker import registers as reg
+from vagrant_moses.memmap import PAL
 
 import helpers
 from pysoundmonitor import player as player_module
@@ -159,7 +159,7 @@ def test_cadence_follows_subtune(monkeypatch):
 
     def cadence(_data, subtune=0):
         seen.append(subtune)
-        return Cadence(19656, TriggerSource.PAL_VIDEO, reg.PAL_CLOCK_HZ)
+        return Cadence(19656, TriggerSource.PAL_VIDEO, PAL.clock_hz)
 
     monkeypatch.setattr(player_module, "playroutine_cadence", cadence)
     assert SoundMonitorPlayer(helpers.build_engine_sid(), 1).cadence.source

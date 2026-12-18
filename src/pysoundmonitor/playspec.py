@@ -41,7 +41,6 @@ RAMP = CodePattern("29 F0 0D C7 02 8D ?? ?? {store} ?? ?? 60")
 VOLUME = CodePattern(
     "60 AD ?? ?? 29 F0 {opcode} {operand} ?? 8D ?? ?? {finish} ?? ?? 60"
 )
-STA_ABS = 0x8D
 ORA_IMM = 0x09
 JSR_ABS = 0x20
 GLIDE_OPERAND = 11
@@ -113,7 +112,7 @@ def binding(view, entry):
         "entry": entry,
         "op_cur_hi": glide.addr + GLIDE_OPERAND,
         "stop_vol": silence.addr + 1,
-        "ramp_store": ramp.captures["store"] == STA_ABS,
+        "ramp_store": ramp.captures["store"] == c.STA_ABS,
         "vol_or": (
             volume.addr + VOLUME_OPERAND
             if volume.captures["opcode"] == ORA_IMM
@@ -138,5 +137,5 @@ def binding(view, entry):
         "base": _layouts(image)[0].base,
         "freq_hi": table.addr,
         "freq_lo": table.addr + c.NOTE_FREQ_LEN,
-        "cia": _find(image, LATCH, "latch load").captures["op"] == STA_ABS,
+        "cia": _find(image, LATCH, "latch load").captures["op"] == c.STA_ABS,
     }
