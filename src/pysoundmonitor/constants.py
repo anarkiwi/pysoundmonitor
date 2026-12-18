@@ -11,7 +11,10 @@ copyrightable expression.
 
 from __future__ import annotations
 
-from pysidtracker.registers import CIA1_TIMER_A_HI, CIA1_TIMER_A_LO, STA_ABS
+from cloudchaymber.isa import OPCODES
+from vagrant_moses.memmap import CIA1_TIMER_A_HI, CIA1_TIMER_A_LO
+
+STA_ABS = next(op for op in range(256) if OPCODES[op][:2] == ("STA", "abs"))
 
 # --- Recognizer fingerprint (relocation-invariant) --------------------------
 # Soundmonitor is CIA-timed and programs its OWN play period: the section loader

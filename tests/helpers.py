@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from jennings.assembler import Assembler
 from jennings.devices.mpu6502 import MPU
-from pysidtracker import write_psid  # re-exported for tests
+from pypsid import write_psid
 
 from pysoundmonitor import constants as c
 

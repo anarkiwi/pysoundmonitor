@@ -9,7 +9,7 @@ import pytest
 from pysidtracker import SidParseError as BaseSidParseError
 from pysidtracker import cadence as cadence_mod
 from pysidtracker.cadence import Cadence
-from pysidtracker.registers import PAL_CLOCK_HZ, PAL_CYCLES_PER_FRAME
+from vagrant_moses.memmap import PAL
 from pysidtracker.sidid import sidid_signatures
 
 import helpers
@@ -60,7 +60,7 @@ def test_render_matches_player_and_reports_build(relpath, info, tune):
 
 def test_play_reports_unknown_trigger(monkeypatch):
     data = helpers.build_engine_sid()
-    unknown = Cadence(PAL_CYCLES_PER_FRAME, None, PAL_CLOCK_HZ)
+    unknown = Cadence(PAL.cycles_per_frame, None, PAL.clock_hz)
     monkeypatch.setattr(cadence_mod, "playroutine_cadence", lambda *_, **__: unknown)
     grid, info = oracle_hvsc._play(data, 1, 20)
     np.testing.assert_array_equal(grid, _native(data, 0, 20))
