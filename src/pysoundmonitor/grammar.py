@@ -90,10 +90,12 @@ class TrackTables(NamedTuple):
     def _page(self, number: int, index: int) -> int:
         return self.pages[number][index]
 
+    def _word(self, first: int, index: int) -> int:
+        return self._page(first, index) | (self._page(first + 1, index) << 8)
+
     def stream_ptr(self, voice: int, index: int) -> int:
         """Voice ``voice``'s pattern stream address for section ``index``."""
-        first = voice * PAGES_PER_VOICE
-        return self._page(first, index) | (self._page(first + 1, index) << 8)
+        return self._word(voice * PAGES_PER_VOICE, index)
 
     def transpose(self, voice: int, index: int) -> int:
         """Voice ``voice``'s transpose for section ``index``."""
@@ -105,8 +107,7 @@ class TrackTables(NamedTuple):
 
     def header_ptr(self, index: int) -> int:
         """The section-header address for section ``index``."""
-        first = 3 * PAGES_PER_VOICE
-        return self._page(first, index) | (self._page(first + 1, index) << 8)
+        return self._word(3 * PAGES_PER_VOICE, index)
 
 
 class StepsOnly(NamedTuple):

@@ -30,6 +30,7 @@ dependencies = [
 dev = [
     "black>=26.10.1",
     "pylint>=4.1.2",
+    "pysayme>=0.15",
     "pytest>=9.1.1",
     "pylibresidfp>=0.1.0",
     "pytest-cov>=7.1.0",
@@ -91,3 +92,9 @@ enable = [
     "using-constant-test",
     "raise-missing-from",
 ]
+
+[tool.pysayme]
+roots = ["src", "tests", "scripts"]
+strict-roots = true
+strict-reasons = true
+vectorize = true

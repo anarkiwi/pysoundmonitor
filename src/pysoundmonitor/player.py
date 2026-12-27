@@ -18,7 +18,8 @@ image the family ``parse``/``detect`` surface.
 
 from __future__ import annotations
 
-from typing import Any, Iterator, List, Optional, Union
+from functools import cached_property
+from typing import Any, Iterator, List, Union
 
 from pysidtracker import BaseSidParser, SidImage
 from pysidtracker import registers as reg
@@ -65,7 +66,6 @@ class SoundMonitorPlayer(SpecPlayer):
         init = header.init_address or header.real_load_address
         self._tune = image.container + image.image
         self._subtune = subtune
-        self._cadence: Optional[Cadence] = None
         with reraise_as(self.error_class):
             super().__init__(
                 spec,
@@ -83,12 +83,10 @@ class SoundMonitorPlayer(SpecPlayer):
                 ntsc=header.is_ntsc,
             )
 
-    @property
+    @cached_property
     def cadence(self) -> Cadence:
         """The tune's play-routine :class:`~pysidtracker.cadence.Cadence` (cached)."""
-        if self._cadence is None:
-            self._cadence = playroutine_cadence(self._tune, subtune=self._subtune)
-        return self._cadence
+        return playroutine_cadence(self._tune, subtune=self._subtune)
 
     @property
     def cycles_per_frame(self) -> int:
