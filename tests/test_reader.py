@@ -62,17 +62,10 @@ def test_parse_multiple_sections():
     assert song.sections[1].cia_latch == 0x2000
 
 
-def test_parse_prg():
-    data, anchor = helpers.build_prg()
-    song = parse(data)
-    assert song.player_anchor == anchor
-    assert song.header is None
-    assert len(song.sections) == 1
-
-
-def test_parse_packed_prg():
-    """A packed bare PRG (SYS-stub unpacker) must decode to the same song."""
-    data, anchor = helpers.build_packed_prg()
+@pytest.mark.parametrize("build", [helpers.build_prg, helpers.build_packed_prg])
+def test_parse_prg(build):
+    """A bare PRG, plain or packed (SYS-stub unpacker), must decode to the same song."""
+    data, anchor = build()
     song = parse(data)
     assert song.player_anchor == anchor
     assert song.base == 0x1000
@@ -123,17 +116,17 @@ def test_find_fingerprint_absent():
     assert find_fingerprint(image) is None
 
 
-def test_find_fingerprint_needs_guard_before_hi():
-    # STA $DC04 then STA $DC05 with no CMP #$06 guard between => not a match.
-    payload = c.STA_DC04 + c.STA_DC05 + bytes(0x20)
-    image = SidImage.from_prg(bytes((0x00, 0x10)) + payload)
-    assert find_fingerprint(image) is None
-
-
-def test_find_fingerprint_needs_hi_store():
-    # STA $DC04 + CMP #$06 but no STA $DC05 in the window => not a match.
-    payload = c.STA_DC04 + c.CMP_06 + bytes(0x20)
-    image = SidImage.from_prg(bytes((0x00, 0x10)) + payload)
+@pytest.mark.parametrize(
+    "prefix",
+    [
+        pytest.param(
+            c.STA_DC04 + c.STA_DC05, id="no CMP #$06 guard before the hi store"
+        ),
+        pytest.param(c.STA_DC04 + c.CMP_06, id="no STA $DC05 in the window"),
+    ],
+)
+def test_find_fingerprint_needs_whole_sequence(prefix):
+    image = SidImage.from_prg(bytes((0x00, 0x10)) + prefix + bytes(0x20))
     assert find_fingerprint(image) is None
 
 

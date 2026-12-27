@@ -205,23 +205,28 @@ def _engine(mem, base, count, end, patched=False):
     return max(end, eng + 0x130), eng + 0x10, eng
 
 
-def build_sid(sections=None, instruments=None, **kwargs):
-    """Build a full synthetic Soundmonitor PSID; return ``(bytes, anchor)``."""
+def _default_payload(sections, instruments, **kwargs):
+    """:func:`build_payload` of the default one-section song where none is given."""
     if sections is None:
         sections = [make_section()]
     if instruments is None:
         instruments = make_instruments()
-    payload, load, init, play, anchor = build_payload(sections, instruments, **kwargs)
+    return build_payload(sections, instruments, **kwargs)
+
+
+def build_sid(sections=None, instruments=None, **kwargs):
+    """Build a full synthetic Soundmonitor PSID; return ``(bytes, anchor)``."""
+    payload, load, init, play, anchor = _default_payload(
+        sections, instruments, **kwargs
+    )
     return _psid(payload, load, init, play), anchor
 
 
 def build_prg(sections=None, instruments=None, **kwargs):
     """Build the same image as a bare ``.prg`` (load-address prefix)."""
-    if sections is None:
-        sections = [make_section()]
-    if instruments is None:
-        instruments = make_instruments()
-    payload, load, _init, _play, anchor = build_payload(sections, instruments, **kwargs)
+    payload, load, _init, _play, anchor = _default_payload(
+        sections, instruments, **kwargs
+    )
     return bytes((load & 0xFF, (load >> 8) & 0xFF)) + payload, anchor
 
 
@@ -297,11 +302,9 @@ def build_packed_prg(sections=None, instruments=None, **kwargs):
     Returns:
         ``(prg_bytes, anchor)``.
     """
-    if sections is None:
-        sections = [make_section()]
-    if instruments is None:
-        instruments = make_instruments()
-    payload, base, _init, _play, anchor = build_payload(sections, instruments, **kwargs)
+    payload, base, _init, _play, anchor = _default_payload(
+        sections, instruments, **kwargs
+    )
     src, dst = _PACKED_SRC, base
     if src < dst or src + len(payload) >= 0x8000:
         raise ValueError("packed source must sit above the destination and in low RAM")
