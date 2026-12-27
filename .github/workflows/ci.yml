@@ -29,6 +29,13 @@ jobs:
         run: black --check src/pysoundmonitor tests scripts
       - name: pylint
         run: pylint src/pysoundmonitor tests scripts
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/pysayme
+          key: pysayme-${{ runner.os }}-${{ matrix.python-version }}-${{ hashFiles('pyproject.toml') }}
+          restore-keys: pysayme-${{ runner.os }}-${{ matrix.python-version }}-
+      - name: pysayme
+        run: pysayme check --behaviour
       - name: Cache downloads
         # HVSC tunes are copyright works and are NEVER committed; they are
         # fetched from the HVSC mirror into pysidtracker's cache, persisted here.
@@ -40,7 +47,7 @@ jobs:
         # Synthetic Soundmonitor-format fixtures run offline; the HVSC corpus
         # tests read the tunes fetched above.
         # An individual tune skips only if genuinely unreachable after retries.
-        run: pytest --cov=pysoundmonitor --cov-report=term-missing --cov-fail-under=85
+        run: pytest -p no:pysayme --cov=pysoundmonitor --cov-report=term-missing --cov-fail-under=85
 
   oracle:
     # Byte-exact comparison of SoundMonitorPlayer against the sidtrace sidplayfp
