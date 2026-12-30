@@ -11,7 +11,7 @@ copyrightable expression.
 
 from __future__ import annotations
 
-from cloudchaymber.isa import OPCODES
+from deity_informant_6502.isa import OPCODES
 from vagrant_moses.memmap import CIA1_TIMER_A_HI, CIA1_TIMER_A_LO
 
 STA_ABS = next(op for op in range(256) if OPCODES[op][:2] == ("STA", "abs"))
