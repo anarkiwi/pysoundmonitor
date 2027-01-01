@@ -13,7 +13,7 @@ from pylibresidfp import SID
 
 from pysidtracker import Cadence, MemPlayer, RegWrite, SidImage, TriggerSource
 from pysidtracker.testing import whole_song
-from vagrant_moses.memmap import PAL
+from retrochipmap.c64 import PAL
 
 import helpers
 from pysoundmonitor import player as player_module

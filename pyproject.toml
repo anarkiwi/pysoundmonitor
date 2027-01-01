@@ -23,7 +23,7 @@ dependencies = [
     # hvsc test fixture back the scripts and tests.
     "deity-informant-6502>=0.2.0,<0.3",
     "pysidtracker>=0.81.0",
-    "vagrant-moses>=0.70.0",
+    "retrochipmap>=0.1.0",
 ]
 
 [project.optional-dependencies]

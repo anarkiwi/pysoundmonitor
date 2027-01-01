@@ -9,7 +9,7 @@ import pytest
 from pysidtracker import SidParseError as BaseSidParseError
 from pysidtracker import cadence as cadence_mod
 from pysidtracker.cadence import Cadence
-from vagrant_moses.memmap import PAL
+from retrochipmap.c64 import PAL
 from pysidtracker.sidid import sidid_signatures
 
 import helpers

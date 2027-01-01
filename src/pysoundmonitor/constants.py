@@ -12,7 +12,7 @@ copyrightable expression.
 from __future__ import annotations
 
 from deity_informant_6502.isa import OPCODES
-from vagrant_moses.memmap import CIA1_TIMER_A_HI, CIA1_TIMER_A_LO
+from retrochipmap.c64 import CIA1_TAHI, CIA1_TALO
 
 STA_ABS = next(op for op in range(256) if OPCODES[op][:2] == ("STA", "abs"))
 
@@ -23,8 +23,8 @@ STA_ABS = next(op for op in range(256) if OPCODES[op][:2] == ("STA", "abs"))
 # These target absolute hardware addresses that never relocate, so the sequence
 # is a load-address-independent signature of the engine. The store bytes are
 # built from the base register map (``STA <abs>`` targeting the CIA-1 timer).
-STA_DC04 = bytes((STA_ABS, CIA1_TIMER_A_LO & 0xFF, CIA1_TIMER_A_LO >> 8))
-STA_DC05 = bytes((STA_ABS, CIA1_TIMER_A_HI & 0xFF, CIA1_TIMER_A_HI >> 8))
+STA_DC04 = bytes((STA_ABS, CIA1_TALO & 0xFF, CIA1_TALO >> 8))
+STA_DC05 = bytes((STA_ABS, CIA1_TAHI & 0xFF, CIA1_TAHI >> 8))
 CMP_06 = bytes((0xC9, 0x06))  # CMP #$06   (hi-latch guard)
 # Max byte gap between the two CIA stores for the fingerprint to match.
 FINGERPRINT_WINDOW = 0x10
